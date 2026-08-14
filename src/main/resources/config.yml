@@ -1,0 +1,49 @@
+# ============================================
+#  ConsoleUI 配置文件
+#  修改后执行 /consoleui reload 生效
+# ============================================
+
+web:
+  # 监听地址:
+  #   127.0.0.1 - 仅本机可访问 (推荐, 最安全)
+  #   0.0.0.0   - 局域网内所有设备可访问 (请在防火墙放行端口, 并务必设置强令牌)
+  host: 127.0.0.1
+  # Web UI 端口 (请确保未被占用)
+  port: 25566
+  # 访问令牌: 所有 API 请求都必须携带
+  # 留空时首次启动会自动生成并写回本文件
+  token: ""
+
+console:
+  # 是否启用服务器控制台的 ANSI 彩色输出美化
+  colorize: true
+  # 内存中保留的日志条数 (供 Web UI 回看)
+  history-size: 2000
+
+  # 日志级别默认颜色
+  level-colors:
+    FATAL: red
+    ERROR: red
+    WARN: gold
+    INFO: white
+    DEBUG: gray
+    TRACE: gray
+
+  # 正则高亮规则: 命中正则的文本会被染成指定颜色 (支持 bold)
+  # 可用颜色: black red green gold yellow blue purple magenta aqua cyan white gray
+  #           light-red light-green light-yellow light-blue light-purple light-aqua
+  highlight-rules:
+    - pattern: "(ERROR|SEVERE|Exception|Stacktrace)"
+      color: red
+      bold: true
+    - pattern: "(WARN|WARNING)"
+      color: gold
+    - pattern: "joined the game"
+      color: green
+    - pattern: "left the game"
+      color: aqua
+    - pattern: "\\[ConsoleUI\\]"
+      color: purple
+      bold: true
+    - pattern: "(opened|closed) the server"
+      color: light-green
