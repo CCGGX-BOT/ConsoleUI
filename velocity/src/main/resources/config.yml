@@ -1,0 +1,53 @@
+# ============================================
+#  ConsoleUI (Velocity 群组服版) 配置文件
+#  修改后执行 /consoleui reload 生效
+# ============================================
+
+web:
+  # 监听地址:
+  #   127.0.0.1 - 仅本机可访问 (推荐, 最安全)
+  #   0.0.0.0   - 局域网内所有设备可访问 (请务必设置强令牌)
+  host: 127.0.0.1
+  # Web UI 端口 (默认 25567, 与 Paper 版 25566 区分开)
+  port: 25567
+  # 访问令牌: 所有 API 请求都必须携带
+  # 留空时首次启动会自动生成并写回本文件
+  token: ""
+
+console:
+  # 是否启用代理控制台的 ANSI 彩色输出美化
+  colorize: true
+  # 内存中保留的日志条数 (供 Web UI 回看)
+  history-size: 2000
+
+  # 日志类别颜色: 不同类型的记录各配一色
+  categories:
+    ERROR: red
+    WARN: gold
+    JOIN: green
+    QUIT: aqua
+    CHAT: purple
+    COMMAND: blue
+    DEATH: light-red
+    ACHIEVE: light-yellow
+    SAVE: light-green
+    SYSTEM: gray
+    INFO: white
+
+  level-colors:
+    FATAL: red
+    ERROR: red
+    WARN: gold
+    INFO: white
+    DEBUG: gray
+    TRACE: gray
+
+  highlight-rules:
+    - pattern: "(ERROR|SEVERE|Exception|Stacktrace)"
+      color: red
+      bold: true
+    - pattern: "(WARN|WARNING)"
+      color: gold
+    - pattern: "\\[ConsoleUI\\]"
+      color: purple
+      bold: true
